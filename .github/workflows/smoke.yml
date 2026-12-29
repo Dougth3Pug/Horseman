@@ -1,0 +1,137 @@
+name: Reference sync
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  pstack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Sync pstack twice and verify the checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $references = Get-Content -Raw -LiteralPath references.json | ConvertFrom-Json
+          $pstack = $references | Where-Object name -eq 'pstack'
+
+          foreach ($attempt in 1..2) {
+            pwsh -NoProfile -File ./sync.ps1 pstack
+            if ((git -C $pstack.path rev-parse HEAD) -ne $pstack.revision) {
+              throw 'pstack checkout differs from its pinned revision'
+            }
+            if ((@(git -C $pstack.path sparse-checkout list) -join ',') -ne $pstack.sparsePath) {
+              throw 'pstack sparse selection differs from the manifest'
+            }
+            if (!(Test-Path -LiteralPath "$($pstack.path)/pstack/skills/tdd/SKILL.md" -PathType Leaf)) {
+              throw 'The documented pstack TDD skill is missing'
+            }
+            if ((git -C $pstack.path status --porcelain) -or (git status --porcelain)) {
+              throw "Sync left changes in the working tree on attempt $attempt"
+            }
+          }
+
+  gstack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Sync gstack and verify the checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $references = Get-Content -Raw -LiteralPath references.json | ConvertFrom-Json
+          $gstack = $references | Where-Object name -eq 'gstack'
+
+          pwsh -NoProfile -File ./sync.ps1 gstack
+          if ((git -C $gstack.path rev-parse HEAD) -ne $gstack.revision) {
+            throw 'gstack checkout differs from its pinned revision'
+          }
+          if (!(Test-Path -LiteralPath "$($gstack.path)/review/SKILL.md" -PathType Leaf)) {
+            throw 'The documented gstack review skill is missing'
+          }
+          if ((git -C $gstack.path status --porcelain) -or (git status --porcelain)) {
+            throw 'Sync left changes in the working tree'
+          }
+
+  mattpocock-skills:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Sync mattpocock-skills and verify the checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $references = Get-Content -Raw -LiteralPath references.json | ConvertFrom-Json
+          $matt = $references | Where-Object name -eq 'mattpocock-skills'
+
+          pwsh -NoProfile -File ./sync.ps1 mattpocock-skills
+          if ((git -C $matt.path rev-parse HEAD) -ne $matt.revision) {
+            throw 'mattpocock-skills checkout differs from its pinned revision'
+          }
+          if (!(Test-Path -LiteralPath "$($matt.path)/skills/engineering/diagnosing-bugs/SKILL.md" -PathType Leaf)) {
+            throw 'The documented Matt Pocock skills are missing'
+          }
+          if ((git -C $matt.path status --porcelain) -or (git status --porcelain)) {
+            throw 'Sync left changes in the working tree'
+          }
+
+  nanochat:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Sync nanochat and verify the checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $references = Get-Content -Raw -LiteralPath references.json | ConvertFrom-Json
+          $nanochat = $references | Where-Object name -eq 'nanochat'
+
+          pwsh -NoProfile -File ./sync.ps1 nanochat
+          if ((git -C $nanochat.path rev-parse HEAD) -ne $nanochat.revision) {
+            throw 'nanochat checkout differs from its pinned revision'
+          }
+          if (!(Test-Path -LiteralPath "$($nanochat.path)/runs/runcpu.sh" -PathType Leaf)) {
+            throw 'The documented nanochat run script is missing'
+          }
+          if ((git -C $nanochat.path status --porcelain) -or (git status --porcelain)) {
+            throw 'Sync left changes in the working tree'
+          }
+
+  nanoGPT:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Sync nanoGPT and verify the checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $references = Get-Content -Raw -LiteralPath references.json | ConvertFrom-Json
+          $nanoGPT = $references | Where-Object name -eq 'nanoGPT'
+
+          pwsh -NoProfile -File ./sync.ps1 nanoGPT
+          if ((git -C $nanoGPT.path rev-parse HEAD) -ne $nanoGPT.revision) {
+            throw 'nanoGPT checkout differs from its pinned revision'
+          }
+          if (!(Test-Path -LiteralPath "$($nanoGPT.path)/model.py" -PathType Leaf)) {
+            throw 'The documented nanoGPT model file is missing'
+          }
+          if ((git -C $nanoGPT.path status --porcelain) -or (git status --porcelain)) {
+            throw 'Sync left changes in the working tree'
+          }
