@@ -1,0 +1,69 @@
+{
+  "asOf": "2026-12-29",
+  "projects": [
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "revision": "526601c4a3910b18638c9def33cb677dfa901317",
+      "stars": 219397,
+      "license": "Unlicense",
+      "files": {
+        "LICENSE": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+        "yt_dlp/webvtt.py": "a86ddc7ce0ebe4d7576cf5ca65f46b97a7eb6ff9"
+      }
+    },
+    {
+      "repo": "openai/whisper",
+      "revision": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "stars": 116847,
+      "license": "MIT",
+      "files": {
+        "LICENSE": "d25552598bb9c5400612159ed4bab92ce12a5ce5",
+        "whisper/transcribe.py": "56b29fbc888dd607c464ca90c427cf633b24f147",
+        "whisper/utils.py": "79658fc751882c54fd1fe0dc015281ee19cdbecb"
+      }
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "revision": "9e8da8e096b8c15d1e93406d649b7ca80a78f94c",
+      "stars": 88721,
+      "license": "MIT",
+      "files": {
+        "LICENSE": "c7d2838bcc549a5cda7b7a3556a422e0074e56a5",
+        "skills/last30days/references/synthesis.md": "3e9270ce570d45e279fef18b05765b0e079b09f0",
+        "skills/last30days/scripts/lib/dedupe.py": "ef9411cbe2293567c5bc46d8d6cbfe26b4d998ef"
+      }
+    },
+    {
+      "repo": "danielmiessler/Fabric",
+      "revision": "1658e235b2c4f1e9df50d38fab7133bc1dbed531",
+      "stars": 45048,
+      "license": "MIT",
+      "files": {
+        "LICENSE": "fb06a6f8c497f15063059ff224965d9e60e98a01",
+        "data/patterns/extract_recommendations/system.md": "e32283f06f4bda96a72e7aeb94df272c2a8be481",
+        "data/patterns/extract_wisdom/system.md": "89ffd2a88f2261787eb07eb36e037775f47c4843"
+      }
+    },
+    {
+      "repo": "jdepoix/youtube-transcript-api",
+      "revision": "4658ea5d76baad8f302d7c4d03ea0b235852886e",
+      "stars": 8777,
+      "license": "MIT",
+      "files": {
+        "LICENSE": "14f48678bfe2baa69dc9ecf1f1cd62c930408312",
+        "youtube_transcript_api/_transcripts.py": "45e444936abddb6772dd7526867c5340f0bded0d",
+        "youtube_transcript_api/formatters.py": "854303b4d5226bbfa3ca252e2482e0bb85083464"
+      }
+    },
+    {
+      "repo": "Breakthrough/PySceneDetect",
+      "revision": "2090c669bf0c076def64ef2c970bc22692638b8e",
+      "stars": 5935,
+      "license": "BSD-3-Clause",
+      "files": {
+        "LICENSE": "c03985e60181f431b181735b4d06ada21272322a",
+        "scenedetect/detectors/content_detector.py": "6ad3904565e753423e166948482b9111bd4a6034"
+      }
+    }
+  ]
+}

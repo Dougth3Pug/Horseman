@@ -1,21 +1,21 @@
-# Horseman
+# Horsemen
 
-Horseman is a developer’s field guide to coding-agent workflows and GPT training. Browse a guide below, or fetch the same revision locally so your editor or agent can read the source.
+Horsemen is a developer's field guide to coding-agent workflows and GPT training. Browse a guide below, or fetch the same revision locally so your editor or agent can read the source.
 
 ## Coding-agent workflows
 
 | What do you want to do? | Where to start |
 | --- | --- |
-| Diagnose a bug or plan a change | Matt Pocock’s skills cover individual tasks. Start with [diagnosing bugs][matt-debug] or [writing a spec][matt-spec]. |
-| Write a failing test | Use [pstack's TDD guide][pstack-tdd] to reproduce a bug with a small regression test. For a new feature, [Matt Pocock's TDD guide][matt-tdd] walks through choosing a test seam and building the behavior one test at a time. |
-| Review a change and test it in a browser | gstack’s [code review][gstack-review] and [browser QA][gstack-qa] guides show how to inspect a diff and verify the running application. |
-| Divide work among agents and verify the result | pstack’s [first-task guide][pstack-guide] walks through a Cursor workflow. The [agent definitions][pstack-agents] show how it assigns responsibilities. |
+| Diagnose a bug or plan a change | Matt Pocock's skills cover individual tasks. Start with [diagnosing bugs][matt-debug] or [writing a spec][matt-spec]. |
+| Write a failing test | For bug fixes, use [pstack's regression-test guide][pstack-tdd] to reproduce the issue first. For new features, use [Matt Pocock's seam-based TDD guide][matt-tdd] to build behavior incrementally. |
+| Review a change and test it in a browser | gstack's [code review][gstack-review] and [browser QA][gstack-qa] guides show how to inspect a diff and verify the running application. |
+| Divide work among agents and verify the result | pstack's [first-task guide][pstack-guide] walks through a Cursor workflow. The [agent definitions][pstack-agents] show how it assigns responsibilities. |
 
 ## GPT training
 
 | What do you want to do? | Where to start |
 | --- | --- |
-| Trace a model from tokenizer training to chat | Read nanochat’s [CPU and Apple Silicon example][nanochat-cpu] for a small end-to-end run. Its [speedrun][nanochat-speedrun] targets an eight-H100 GPU node. |
+| Trace a model from tokenizer training to chat | Read nanochat's [CPU and Apple Silicon example][nanochat-cpu] for a small end-to-end run. Its [speedrun][nanochat-speedrun] targets an eight-H100 GPU node. |
 | Study a compact GPT implementation | nanoGPT is a [historical reference][nanogpt-readme]. Read its [model][nanogpt-model] alongside the [training loop][nanogpt-train] to see how a batch becomes a weight update. |
 
 ## Try a reference locally
@@ -32,15 +32,15 @@ If Windows disables scripts by default, use `powershell.exe -NoProfile -Executio
 
 You can also pass `gstack`, `mattpocock-skills`, `nanochat`, or `nanoGPT` to the same command. Each uses a local directory of the same name.
 
-Sync fetches source for local reading. To install a workflow in your agent, follow the upstream setup guide for [gstack][gstack-readme], [pstack][pstack-readme], or [Matt Pocock’s skills][matt-readme].
+Sync fetches source for local reading. To install a workflow in your agent, follow the upstream setup guide for [gstack][gstack-readme], [pstack][pstack-readme], or [Matt Pocock's skills][matt-readme].
 
 ## Updating a reference
 
-Set the project’s `revision` in [references.json](./references.json) to the full upstream commit SHA. Update the matching links in this README, run `./sync.ps1 <project>`, and check that the linked files still exist at that revision.
+Set the project's `revision` in [references.json](./references.json) to the full upstream commit SHA. Update the matching links in this README, run `./sync.ps1 <project>`, and check that the linked files still exist at that revision.
 
 Sync creates new checkouts at a detached HEAD and stops if it finds local edits. If an existing checkout is on a named branch at a different commit, save your work, then run `git -C <local-directory> switch --detach` before syncing. Your branch still points to its original commit.
 
-Horseman’s own files use the [MIT License](./LICENSE). Each referenced project retains its own license.
+Horsemen's own files use the [MIT License](./LICENSE). Each referenced project retains its own license.
 
 [matt-debug]: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md
 [matt-spec]: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-spec/SKILL.md

@@ -1,0 +1,79 @@
+{
+  "question": "Which rows should a filtered export include? (fictional example)",
+  "asOf": "2026-01-15",
+  "sources": [
+    {
+      "kind": "video",
+      "id": "demo",
+      "url": "https://example.org/demo",
+      "title": "Exporting a filtered table",
+      "creator": "Example product team",
+      "published": "2026-01-02",
+      "why": "The team demonstrates the target release, version 2.",
+      "duration": 45,
+      "review": [
+        {
+          "mode": "av", "start": 0, "end": 30,
+          "method": "Simulated audio and screen review at 1 fps",
+          "note": "The filter reduces ten records to three. A scope menu opens briefly."
+        },
+        {
+          "mode": "frame", "at": 23,
+          "method": "Simulated full-resolution replay",
+          "note": "The presenter selects Matching rows without mentioning the setting."
+        },
+        {
+          "mode": "av", "start": 30, "end": 45,
+          "method": "Simulated audio and screen review at 1 fps",
+          "note": "The result contains three records."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "id": "guide",
+      "url": "https://example.org/guide",
+      "title": "Export everything",
+      "creator": "Example analyst",
+      "published": "2025-04-21",
+      "why": "An independent walkthrough of version 1 helps explain different expectations.",
+      "duration": 80,
+      "review": [
+        {
+          "mode": "transcript", "start": 0, "end": 80,
+          "method": "Simulated manual captions",
+          "note": "The presenter describes a single export action for the entire table."
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "id": "manual",
+      "url": "https://example.org/manual#scope",
+      "title": "Export manual, version 2",
+      "creator": "Example product team",
+      "published": "2026-01-01",
+      "why": "Defines the two options for the target version. Shares a publisher with the demo."
+    }
+  ],
+  "findings": [
+    {
+      "status": "observed",
+      "claim": "The version 2 demonstration explicitly selects a scope",
+      "evidence": [
+        {"source": "demo", "via": "screen", "at": 23, "detail": "Matching rows is selected silently."},
+        {"source": "demo", "via": "screen", "at": 38, "detail": "The preview contains three records."}
+      ]
+    },
+    {
+      "status": "inferred",
+      "claim": "The old walkthrough does not establish the current default",
+      "evidence": [
+        {"source": "guide", "via": "transcript", "at": 52, "detail": "The older workflow exports all records."},
+        {"source": "manual", "via": "page", "section": "Scope", "detail": "Version 2 offers both Matching rows and All rows."}
+      ]
+    }
+  ],
+  "recommendation": "Make scope explicit. With ten rows and three matches, test for three records under Matching rows and ten under All rows.",
+  "limitations": "All sources and observations are fictional. The older walkthrough has caption coverage only. No default behavior was established and no product test was run."
+}

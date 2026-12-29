@@ -1,0 +1,43 @@
+{
+  "question": "Can the duration of a YouTube video prove a demonstration was fully reviewed?",
+  "asOf": "2026-12-29",
+  "sources": [
+    {
+      "kind": "page",
+      "id": "youtube",
+      "url": "https://developers.google.com/youtube/v3/docs/videos#contentDetails.duration",
+      "title": "YouTube Data API video resource",
+      "creator": "Google",
+      "published": "unknown",
+      "why": "The v3 resource definition explains how YouTube reports runtime and its limits."
+    },
+    {
+      "kind": "page",
+      "id": "gemini",
+      "url": "https://aistudio.google.com/docs/video-understanding#customize-video-processing",
+      "title": "Video understanding",
+      "creator": "Google",
+      "published": "unknown",
+      "why": "The provider documents what static processing can sample. Both sources share a publisher."
+    }
+  ],
+  "findings": [
+    {
+      "status": "observed",
+      "claim": "A reported duration can differ slightly from playback",
+      "evidence": [
+        {"source": "youtube", "via": "page", "section": "contentDetails.duration", "detail": "Encoding can affect the reported length. Some live events lack a fixed duration."}
+      ]
+    },
+    {
+      "status": "inferred",
+      "claim": "A brief action can fall between sampled frames even when the requested range spans the entire video",
+      "evidence": [
+        {"source": "gemini", "via": "page", "section": "Set a custom frame rate", "detail": "The request can control how often frames are sampled."},
+        {"source": "gemini", "via": "page", "section": "Select video content layers", "detail": "Static processing can use sampled visuals, audio or both."}
+      ]
+    }
+  ],
+  "recommendation": "Use runtime to plan intervals. Check the actual ending, record the tracks and sampling rate, and replay fast transitions before relying on them.",
+  "limitations": "This is a documentation review. No video was processed. Recheck these assumptions when the provider or video processing mode changes."
+}

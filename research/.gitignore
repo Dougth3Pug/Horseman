@@ -1,0 +1,4 @@
+# Local journals, provider drafts, reports and private media
+/runs/
+# Read-only reference snapshots fetched by scripts/sync.mjs
+/upstream/

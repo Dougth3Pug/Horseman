@@ -77,7 +77,7 @@ if (Test-Path -LiteralPath $target) {
         Set-PinnedRevision $target
     }
 } else {
-    $stageName = '.horseman-sync-' + [guid]::NewGuid().ToString('N')
+    $stageName = '.horsemen-sync-' + [guid]::NewGuid().ToString('N')
     $stage = Join-Path $PSScriptRoot $stageName
     New-Item -ItemType Directory -Path $stage | Out-Null
     try {
