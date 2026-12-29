@@ -1,0 +1,20 @@
+[submodule "cursor-plugins"]
+	path = cursor-plugins
+	url = https://github.com/cursor/plugins.git
+	shallow = true
+[submodule "gstack"]
+	path = gstack
+	url = https://github.com/garrytan/gstack.git
+	shallow = true
+[submodule "mattpocock-skills"]
+	path = mattpocock-skills
+	url = https://github.com/mattpocock/skills.git
+	shallow = true
+[submodule "nanochat"]
+	path = nanochat
+	url = https://github.com/karpathy/nanochat.git
+	shallow = true
+[submodule "nanoGPT"]
+	path = nanoGPT
+	url = https://github.com/karpathy/nanoGPT.git
+	shallow = true
